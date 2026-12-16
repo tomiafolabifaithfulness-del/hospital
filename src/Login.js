@@ -9,7 +9,7 @@ const Login = ({ onLogin }) => {
     const username = formData.get('username');
     const password = formData.get('password');
 
-    if (username != 'Dr clearwell') {
+    if (username !== 'Dr clearwell') {
       setError('Enter correct username.');
       return;
     }
