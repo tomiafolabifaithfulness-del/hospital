@@ -1,0 +1,77 @@
+import React, { useEffect, useState } from 'react';
+
+const Patients = () => {
+  const [patients, setPatients] = useState([]);
+  const [searchId, setSearchId] = useState('');
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    try {
+      const savedPatients = JSON.parse(localStorage.getItem('patients') || '[]');
+      if (!Array.isArray(savedPatients)) {
+        throw new Error('Stored patient records are invalid.');
+      }
+      setPatients(savedPatients);
+    } catch {
+      setError('Could not load patient records from browser storage.');
+    }
+  }, []);
+
+  const filteredPatients = patients.filter((patient) =>
+    String(patient.id || '').toLowerCase().includes(searchId.trim().toLowerCase())
+  );
+
+  return (
+    <section id="patient-list">
+      <h1 id="patients-title">Patients</h1>
+      {error ? (
+        <p role="alert">{error}</p>
+      ) : patients.length === 0 ? (
+        <p id="patient-empty">No patients registered yet.</p>
+      ) : (
+        <>
+          <label id="patients-search-label" htmlFor="patients-search">Search by patient ID</label>
+          <input
+            id="patients-search"
+            type="search"
+            value={searchId}
+            onChange={(event) => setSearchId(event.target.value)}
+            placeholder="Enter patient ID"
+          />
+          {filteredPatients.length === 0 ? (
+            <p id="patient-empty">No patients match that ID.</p>
+          ) : (
+            <div id="patients-table-wrapper">
+              <table id="patients-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Patient ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Date of birth</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Home address</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredPatients.map((patient) => (
+                    <tr key={patient.id}>
+                      <td>{patient.id}</td>
+                      <td>{patient.firstName} {patient.lastName}</td>
+                      <td>{patient.dateOfBirth}</td>
+                      <td>{patient.phone}</td>
+                      <td>{patient.email}</td>
+                      <td>{patient.address}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+};
+
+export default Patients;
