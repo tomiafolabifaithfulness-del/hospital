@@ -152,7 +152,9 @@ function App() {
                   <li key={appointment.id || index}>
                     <strong>{appointment.patientName}</strong>
                     <span>{appointment.reason}</span>
-                    <span>{appointment.status || 'Pending'}</span>
+                    <span className={`dashboard-status status-${(appointment.status || 'Pending').toLowerCase()}`}>
+                      {appointment.status || 'Pending'}
+                    </span>
                   </li>
                 ))}
               </ul>

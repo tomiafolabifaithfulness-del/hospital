@@ -86,6 +86,7 @@ const Appointenment = () => {
                       <td>
                         <select
                           id={`status-${appointment.id}`}
+                          className={`appointment-status status-${(appointment.status || 'Pending').toLowerCase()}`}
                           aria-label={`Status for ${appointment.patientName}`}
                           value={appointment.status}
                           onChange={(event) => updateStatus(appointment.id, event.target.value)}

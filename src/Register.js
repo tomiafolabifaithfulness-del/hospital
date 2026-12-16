@@ -25,6 +25,7 @@ const Register = () => {
       dateOfBirth: formData.get('dateOfBirth'),
       phone: formData.get('phone'),
       email: formData.get('email'),
+      gender: formData.get('gender'),
       address: formData.get('address'),
     };
 
@@ -78,6 +79,16 @@ const Register = () => {
           <input id="email" name="email" type="email" placeholder="ayofaith2010@gmail.com" required />
         </div>
         <div>
+          <label htmlFor="gender">Gender *</label>
+          <select id="gender" name="gender" required defaultValue="">
+            <option value="" disabled>Select gender</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Other">Other</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </div>
+        <div id="address-field">
           <label htmlFor="address">Home address *</label>
           <input id="address" name="address" type="text" placeholder="Street, city, postal code" required />
         </div>

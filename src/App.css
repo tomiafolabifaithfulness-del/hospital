@@ -296,6 +296,33 @@
   color: #334155;
 }
 
+.dashboard-status {
+  justify-self: end;
+  padding: 4px 8px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dashboard-status.status-pending {
+  border-color: #f59e0b;
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.dashboard-status.status-completed {
+  border-color: #22c55e;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.dashboard-status.status-canceled {
+  border-color: #ef4444;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
 #hospital-desk {
   margin: 2px 0 28px 60px;
   color: #64748b;
@@ -327,6 +354,10 @@
   min-width: 0;
 }
 
+#address-field {
+  grid-column: 1 / -1;
+}
+
 .res label {
   display: block;
   margin-bottom: 8px;
@@ -334,13 +365,15 @@
   font-weight: 600;
 }
 
-.res input {
+.res input,
+.res select {
   width: 100%;
   height: 48px;
   margin: 0;
   padding: 10px 12px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
+  background: white;
   font-size: 16px;
 }
 
@@ -509,6 +542,24 @@
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   background: white;
+}
+
+.appointment-status.status-pending {
+  border-color: #f59e0b;
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.appointment-status.status-completed {
+  border-color: #22c55e;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.appointment-status.status-canceled {
+  border-color: #ef4444;
+  background: #fef2f2;
+  color: #b91c1c;
 }
 
 @media (max-width: 650px) {
