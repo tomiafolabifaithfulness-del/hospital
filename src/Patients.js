@@ -6,15 +6,23 @@ const Patients = () => {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    try {
-      const savedPatients = JSON.parse(localStorage.getItem('patients') || '[]');
-      if (!Array.isArray(savedPatients)) {
-        throw new Error('Stored patient records are invalid.');
+    const loadPatients = () => {
+      try {
+        const savedPatients = JSON.parse(localStorage.getItem('patients') || '[]');
+        if (!Array.isArray(savedPatients)) {
+          throw new Error('Stored patient records are invalid.');
+        }
+        setPatients(savedPatients);
+        setError('');
+      } catch {
+        setError('Could not load patient records from browser storage.');
       }
-      setPatients(savedPatients);
-    } catch {
-      setError('Could not load patient records from browser storage.');
-    }
+
+    };
+
+    loadPatients();
+    window.addEventListener('storage', loadPatients);
+    return () => window.removeEventListener('storage', loadPatients);
   }, []);
 
   const filteredPatients = patients.filter((patient) =>

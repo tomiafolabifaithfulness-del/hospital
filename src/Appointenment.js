@@ -6,15 +6,23 @@ const Appointenment = () => {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    try {
-      const savedAppointments = JSON.parse(localStorage.getItem('appointments') || '[]');
-      if (!Array.isArray(savedAppointments)) {
-        throw new Error('Stored appointments are invalid.');
+    const loadAppointments = () => {
+      try {
+        const savedAppointments = JSON.parse(localStorage.getItem('appointments') || '[]');
+        if (!Array.isArray(savedAppointments)) {
+          throw new Error('Stored appointments are invalid.');
+        }
+        setAppointments(savedAppointments);
+        setError('');
+      } catch {
+        setError('Could not load appointments from browser storage.');
       }
-      setAppointments(savedAppointments);
-    } catch {
-      setError('Could not load appointments from browser storage.');
-    }
+
+    };
+
+    loadAppointments();
+    window.addEventListener('storage', loadAppointments);
+    return () => window.removeEventListener('storage', loadAppointments);
   }, []);
 
   const updateStatus = (id, status) => {
