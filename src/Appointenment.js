@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 const Appointenment = () => {
   const [appointments, setAppointments] = useState([]);
   const [searchId, setSearchId] = useState('');
+  const [statusFilter, setStatusFilter] = useState('All');
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -40,7 +41,9 @@ const Appointenment = () => {
   };
 
   const filteredAppointments = appointments.filter((appointment) =>
-    String(appointment.id || '').toLowerCase().includes(searchId.trim().toLowerCase())
+    String(appointment.id || '').toLowerCase().includes(searchId.trim().toLowerCase()) &&
+    (statusFilter === 'All' ||
+      String(appointment.status || 'Pending').toLowerCase() === statusFilter.toLowerCase())
   );
 
   return (
@@ -60,6 +63,19 @@ const Appointenment = () => {
             onChange={(event) => setSearchId(event.target.value)}
             placeholder="Enter appointment ID"
           />
+          <div className="appointment-filters" role="group" aria-label="Filter appointments by status">
+            {['Pending', 'Completed', 'Canceled', 'All'].map((status) => (
+              <button
+                key={status}
+                type="button"
+                className={`appointment-filter${statusFilter === status ? ' is-active' : ''}`}
+                aria-pressed={statusFilter === status}
+                onClick={() => setStatusFilter(status)}
+              >
+                {status}
+              </button>
+            ))}
+          </div>
           {filteredAppointments.length === 0 ? (
             <p id="appointments-empty">No appointments match that ID.</p>
           ) : (

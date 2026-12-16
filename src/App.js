@@ -18,7 +18,9 @@ import plus from './plus.png'
 function App() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    () => sessionStorage.getItem('isAuthenticated') === 'true'
+  );
   const [stats, setStats] = useState({
     patients: 0,
     appointments: 0,
@@ -55,10 +57,17 @@ function App() {
     return () => window.removeEventListener('storage', loadStats);
   }, [pathname]);
 
+  const handleLogout = () => {
+    sessionStorage.removeItem('isAuthenticated');
+    setIsAuthenticated(false);
+    navigate('/');
+  };
+
   if (!isAuthenticated) {
     return (
       <Login
         onLogin={() => {
+          sessionStorage.setItem('isAuthenticated', 'true');
           setIsAuthenticated(true);
           navigate('/');
         }}
@@ -97,6 +106,9 @@ function App() {
             Book appointment
           </Link>
         </div>
+        <button id="logout-button" type="button" onClick={handleLogout}>
+          Log out
+        </button>
       </div>
      </aside>
 

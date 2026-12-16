@@ -1,70 +1,63 @@
-# Getting Started with Create React App
+# Hospital Appointment Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Student name:** Tomi-Afolabi Faithfulness Ayomikun  
+**Batch:** Cpism 12  
+**Project title:** Hospital Appointment Management System
 
-## Available Scripts
+Clearwell is a React learning project for organizing a clinic's patient registrations and appointment bookings. It provides a dashboard, patient registration and records, and appointment booking and management.
 
-In the project directory, you can run:
+> **Privacy notice:** This project is a learning prototype. Do not enter real patient details or confidential medical information. Records are stored in browser storage and are not protected by a secure backend.
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Dashboard with patient and appointment totals, pending and completed appointment counts, and a simple appointment overview.
+- Patient registration with name, date of birth, phone number, email, gender, and home address.
+- Patient list with search by patient ID.
+- Appointment booking with patient name, date, time, and reason for visit.
+- Appointment list with search by appointment ID.
+- Appointment status updates. Available statuses are Pending, Canceled, and Completed.
+- Browser `localStorage` persistence for patient and appointment records.
+- Demo login screen and responsive navigation.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Requirements
 
-### `npm test`
+- Node.js and npm
+- A modern web browser
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting started
 
-### `npm run build`
+From the project directory, install dependencies and start the development server:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The app opens at [http://localhost:3000](http://localhost:3000).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Available scripts
 
-### `npm run eject`
+| Command | Description |
+| --- | --- |
+| `npm start` | Starts the development server |
+| `npm test` | Runs the test suite |
+| `npm run build` | Creates an optimized production build in `build/` |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Data storage
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Patient and appointment records are saved in the current browser's `localStorage`. They remain available after refreshing the app in that browser, but are not shared across browsers or devices. Clearing the browser's site data will remove them.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+The login is for demonstration only. It is not secure authentication and must not be used to protect real patient information.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Screenshots
 
-## Learn More
+ ![Patient registration](![alt text](patient registration.png))
+ ![Appointment list](![alt text](appointment list.png))
+ ![Appointment search and status filter]![alt text](appointment search and status filter.png)
+ ![Appointment status update]![alt text](appointment status update.png)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Deployment
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Current scope notes
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The current appointment search is by appointment ID, and the status choices are Pending, Canceled, and Completed. The app does not currently include appointment deletion or search by patient name but by patient ID.

@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react';
 
 const Patients = () => {
   const [patients, setPatients] = useState([]);
-  const [searchId, setSearchId] = useState('');
+ const [searchTerm, setSearchTerm] = useState('');
   const [error, setError] = useState('');
+  const query = searchTerm.trim().toLowerCase();
 
   useEffect(() => {
     const loadPatients = () => {
@@ -25,9 +26,12 @@ const Patients = () => {
     return () => window.removeEventListener('storage', loadPatients);
   }, []);
 
-  const filteredPatients = patients.filter((patient) =>
-    String(patient.id || '').toLowerCase().includes(searchId.trim().toLowerCase())
-  );
+  const filteredPatients = patients.filter((patient) =>{
+   const id = String(patient.id || '').toLowerCase();
+  const lastName = String(patient.lastName || '').toLowerCase();
+
+   return id.includes(query) || lastName.includes(query);
+});
 
   return (
     <section id="patient-list">
@@ -38,14 +42,17 @@ const Patients = () => {
         <p id="patient-empty">No patients registered yet.</p>
       ) : (
         <>
-          <label id="patients-search-label" htmlFor="patients-search">Search by patient ID</label>
-          <input
-            id="patients-search"
-            type="search"
-            value={searchId}
-            onChange={(event) => setSearchId(event.target.value)}
-            placeholder="Enter patient ID"
-          />
+         <label id="patients-search-label" htmlFor="patients-search">
+  Search by patient ID or last name
+</label>
+
+<input
+  id="patients-search"
+  type="search"
+  value={searchTerm}
+  onChange={(event) => setSearchTerm(event.target.value)}
+  placeholder="Enter patient ID or last name"
+/>
           {filteredPatients.length === 0 ? (
             <p id="patient-empty">No patients match that ID.</p>
           ) : (

@@ -50,6 +50,27 @@
   margin-top: 40px;
 }
 
+#logout-button {
+  width: calc(100% - 24px);
+  margin: 32px 12px 0;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#logout-button:hover,
+#logout-button:focus-visible {
+  border-color: #ef4444;
+  background: #fef2f2;
+  color: #b91c1c;
+  outline: none;
+}
+
 #register,
 #patients,
 #dashboard,
@@ -439,6 +460,36 @@
   font-size: 16px;
 }
 
+.appointment-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -8px 0 20px;
+}
+
+.appointment-filter {
+  padding: 9px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.appointment-filter:hover,
+.appointment-filter:focus-visible {
+  border-color: #2345b3;
+  outline: none;
+}
+
+.appointment-filter.is-active {
+  border-color: #2345b3;
+  background: #2345b3;
+  color: white;
+}
+
 #booking-title,
 #appointments-title {
   margin: 0 0 20px;
@@ -506,6 +557,7 @@
 
 #patients-table {
   width: 100%;
+  min-width: 760px;
   border-collapse: collapse;
   text-align: left;
 }
@@ -533,6 +585,7 @@
 
 #appointments-table {
   width: 100%;
+  min-width: 680px;
   border-collapse: collapse;
   text-align: left;
 }
@@ -562,28 +615,13 @@
   color: #b91c1c;
 }
 
-@media (max-width: 650px) {
-  .res,
-  #booking-form {
-    grid-template-columns: 1fr;
-    padding: 20px;
-  }
-
-  #th,
-  #lol,
-  #but,
-  #booking-error,
-  #booking-submit {
-    grid-column: 1;
-  }
-}
 @media (max-width: 900px) {
   #section {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .app-layout {
     flex-direction: column;
   }
@@ -594,13 +632,196 @@
 
   #sidebar {
     min-height: auto;
+    padding: 18px;
+    border-right: 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  #sidebar-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  #logout-button {
+    width: auto;
+    min-width: 110px;
+    margin: 12px 0 0 auto;
   }
 
   .page-content {
-    padding: 18px;
+    padding: 24px;
+  }
+
+  #nav {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  #section {
+    margin-top: 28px;
+  }
+
+  #dashboard-agenda li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  #dashboard-agenda li strong,
+  #dashboard-agenda li span:nth-child(2) {
+    overflow-wrap: anywhere;
+  }
+
+  #dashboard-agenda li strong {
+    grid-column: 1 / -1;
+  }
+
+  .res,
+  #booking-form {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  #address-field,
+  #th,
+  #lol,
+  #but,
+  #booking-error,
+  #booking-submit {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 540px) {
+  .page-content {
+    padding: 18px 14px;
+  }
+
+  #sidebar {
+    padding: 16px 14px;
+  }
+
+  #sidebar-links {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin-top: 16px;
+  }
+
+  #register,
+  #patients,
+  #dashboard,
+  #appointments,
+  #book-appointment {
+    min-height: 40px;
+  }
+
+  #dash,
+  #reg {
+    font-size: 30px;
+  }
+
+  #nav {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  #bp,
+  #rp {
+    justify-content: center;
   }
 
   #section {
     grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  #total-patients,
+  #total-appointments,
+  #pending-appointments,
+  #completed-appointments {
+    min-height: 100px;
+    padding: 16px;
+  }
+
+  #dashboard-agenda {
+    margin-top: 20px;
+    padding: 16px;
+  }
+
+  #dashboard-agenda h2 {
+    font-size: 21px;
+  }
+
+  #dashboard-agenda li {
+    grid-template-columns: 1fr;
+  }
+
+  #dashboard-agenda li strong {
+    grid-column: auto;
+  }
+
+  .dashboard-status {
+    justify-self: start;
+  }
+
+  .res,
+  #booking-form {
+    padding: 16px;
+  }
+
+  #patients-title,
+  #booking-title,
+  #appointments-title {
+    font-size: 28px;
+  }
+
+  #patients-search,
+  #appointments-search {
+    width: 100%;
+  }
+
+  #login-page {
+    padding: 16px;
+  }
+
+  #login-form {
+    padding: 24px 20px;
+  }
+
+  #patients-table th,
+  #patients-table td,
+  #appointments-table th,
+  #appointments-table td {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  #sidebar > span {
+    font-size: 18px;
+  }
+
+  #medical {
+    width: 44px;
+    height: 44px;
+  }
+
+  #dash,
+  #reg {
+    font-size: 26px;
+  }
+
+  #patients-title,
+  #booking-title,
+  #appointments-title {
+    font-size: 25px;
+  }
+
+  .res,
+  #booking-form {
+    padding: 14px;
   }
 }
