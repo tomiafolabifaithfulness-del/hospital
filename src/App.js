@@ -6,7 +6,8 @@ import users from './Users.png'
 import grid from './Grid.png'
 import book from './Book.png'
 import vector from './Vector.png'
-import { Link, Route, Routes, useLocation } from 'react-router-dom';
+import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import Login from './Login.js';
 import Register from './Register.js';
 import Patients from './Patients.js';
 import Appointments from './Appointenment.js';
@@ -16,12 +17,15 @@ import plus from './plus.png'
 
 function App() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [stats, setStats] = useState({
     patients: 0,
     appointments: 0,
     pending: 0,
     completed: 0,
   });
+  const [appointments, setAppointments] = useState([]);
   const [dashboardError, setDashboardError] = useState('');
 
   useEffect(() => {
@@ -39,6 +43,7 @@ function App() {
           pending: appointments.filter((appointment) => appointment.status === 'Pending').length,
           completed: appointments.filter((appointment) => appointment.status === 'Completed').length,
         });
+        setAppointments(appointments);
         setDashboardError('');
       } catch {
         setDashboardError('Could not load dashboard totals from browser storage.');
@@ -49,6 +54,17 @@ function App() {
     window.addEventListener('storage', loadStats);
     return () => window.removeEventListener('storage', loadStats);
   }, [pathname]);
+
+  if (!isAuthenticated) {
+    return (
+      <Login
+        onLogin={() => {
+          setIsAuthenticated(true);
+          navigate('/');
+        }}
+      />
+    );
+  }
 
   return (
     <div className="app-layout">
@@ -124,6 +140,23 @@ function App() {
               <p>Completed Appointments</p>
               <strong>{stats.completed}</strong>
             </div>
+          </section>
+
+          <section id="dashboard-agenda">
+            <h2>Appointments</h2>
+            {appointments.length === 0 ? (
+              <p>No appointments booked yet.</p>
+            ) : (
+              <ul>
+                {appointments.map((appointment, index) => (
+                  <li key={appointment.id || index}>
+                    <strong>{appointment.patientName}</strong>
+                    <span>{appointment.reason}</span>
+                    <span>{appointment.status || 'Pending'}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
 
           </div>

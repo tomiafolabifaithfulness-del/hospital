@@ -98,6 +98,68 @@
   background: #f1f5f9;
 }
 
+#login-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 24px rgb(24 39 75 / 8%);
+}
+
+#login-form h1 {
+  margin: 0;
+  color: #172554;
+}
+
+#login-form p {
+  margin: 0 0 12px;
+  color: #64748b;
+}
+
+#login-form label {
+  color: #334155;
+  font-weight: 600;
+}
+
+#login-form input {
+  height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#login-form #login-error {
+  margin: 0;
+  color: #b91c1c;
+}
+
+#login-button {
+  margin-top: 8px;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #2345b3;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 #dashboard-header {
   display: flex;
   align-items: center;
@@ -197,6 +259,41 @@
   margin-top: 16px;
   color: #172554;
   font-size: 30px;
+}
+
+#dashboard-agenda {
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+}
+
+#dashboard-agenda h2 {
+  margin: 0 0 16px;
+  color: #172554;
+  font-size: 24px;
+}
+
+#dashboard-agenda ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#dashboard-agenda li {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+#dashboard-agenda li span {
+  color: #334155;
 }
 
 #hospital-desk {
